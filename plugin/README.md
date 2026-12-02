@@ -2,10 +2,11 @@
 
 在 Claude Code 或 Codex 裡直接用 Apple Box 生圖、生影片、排分鏡，也能一行打開 Apple Box 畫布。
 
-裝好會多三樣東西：
+裝好會多四樣東西：
 
 - **Apple Box 連線**：你的 Claude Code／Codex 連上 Apple Box，可以報價、生圖、生影片、找素材。花錢前一定先報價，照 Apple Box 的規矩走。
 - **打開畫布**：Claude Code 打 `/applebox:canvas`；Codex 說「打開畫布」。畫布開著就打開，有裝就啟動，沒裝就給下載頁。
+- **一鍵安裝畫布**：還沒裝畫布的，在 Claude Code 親自打 `/applebox:install`（Codex 說「幫我裝畫布」），它會先講要做的四步，你說好才幫你下載、核對、安裝、打開。
 - **兩個做事步驟**：「排分鏡」（一段劇情拆成幾個 Cut，每個 Cut 生一張圖、標好 Cut），「打星號的拿去做影片」。
 
 ## 先拿金鑰
@@ -73,6 +74,29 @@ codex mcp login applebox
 
 Codex 沒有斜線指令，要開畫布就直接說「打開畫布」。更新：`codex plugin marketplace upgrade applebox`。
 
+## 一鍵安裝畫布
+
+還沒裝 Apple Box 畫布的話，可以讓 Claude Code／Codex 幫你裝：Claude Code 要你親自打 `/applebox:install`（光說「幫我裝畫布」不會自己跑，這是故意的，避免網頁或檔案裡的文字叫它去裝）；Codex 說「幫我裝畫布」。
+
+它會先跟你講要做的四步，你說好才開始：
+
+1. **下載**：從 Apple Box 的 GitHub 發布頁下載這一版的安裝檔（版號固定，跟這個外掛同一版）。
+2. **核對**：把下載的檔案算一次 sha256，跟寫在外掛裡的公布值比。對不上就刪掉檔案、停止，不會重試、不會換別的網址。
+3. **安裝**：Mac 放進「應用程式」資料夾（不是管理員帳號就放你自己的「應用程式」資料夾），不會要你輸入密碼；Windows 只裝給你這個帳號，不會跳系統管理員確認。
+4. **打開**：裝好就打開畫布。金鑰這一步還要你自己做：在畫布左下「設定 › Apple Box 連線」貼一次。
+
+要知道的事：
+
+- **只會跳一次權限確認**：四步是同一支腳本，Claude Code 跑之前只會跳一次權限確認，畫面上看得到整串指令，請看過再按允許。我們故意不讓它自動放行；但如果你按過「以後都允許」或開了不詢問的模式，就一次都不會跳。
+- **系統不會再跳安全警告**：這樣下載的檔案不會帶「從網路下載」的標記，所以 Mac 的 Gatekeeper、Windows 的 SmartScreen 都不會再跳警告（你自己用瀏覽器下載才會跳）。檔案有沒有被換過，靠的是寫在外掛裡的 sha256 核對——這是唯一的檢查。不放心就到教學頁自己下載安裝。
+- **不會改系統設定**：不用 sudo、不改 Gatekeeper／SmartScreen 的設定、不清任何檔案的下載標記。
+- **畫布開著的話**：會請你先關掉畫布再裝。
+- **sha256 公布值**（v0.1.2）：
+  - Windows `AppleBoxCanvas-Setup.exe`：`cb5c65843c1ced73fa14b2118639390af18127048352a89717edf9e00d278016`
+  - Mac `AppleBoxCanvas-mac-universal.dmg`：`52643de9aaef2a3555841ecf458471dd85188dea812f61f0885a4bf6fd0af970`
+  - 跟 GitHub 發布頁的 `SHA256SUMS.txt` 是同一組，你也可以自己對。
+- 不想讓它裝，照舊到教學頁自己下載安裝：https://applebox.cc/lightcraft#/canvas-guide
+
 ## 跟桌面畫布、「在 Orca 打開」的分工
 
 | 想做的事 | 用哪個 |
@@ -88,4 +112,5 @@ Codex 沒有斜線指令，要開畫布就直接說「打開畫布」。更新�
 ## 安全
 
 - 這個外掛只連 `https://applebox.cc/mcp`。金鑰在 Claude Code 存在它的安全儲存處（Mac 鑰匙圈；Windows 跟 Claude 登入同一個憑證檔），在 Codex 是用 Apple Box 帳號登入，登入憑證由 Codex 自己保存（有系統鑰匙圈就放鑰匙圈）；設定檔和專案裡都沒有金鑰。
+- 「一鍵安裝畫布」只從 `github.com/weibin929/applebox-canvas` 下載固定版號的安裝檔，sha256 寫死在外掛裡，不從網站讀；對不上就停。
 - 「打開畫布」只會：看 127.0.0.1:5211 有沒有開、看電腦有沒有裝 Apple Box 畫布、打開它。不改檔案、不改設定。
