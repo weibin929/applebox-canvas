@@ -9,8 +9,8 @@
 set -u
 PRODUCT='Apple Box 畫布'
 BUNDLE_ID='cc.applebox.canvas'
-VERSION='0.1.2'
-SHA256='52643de9aaef2a3555841ecf458471dd85188dea812f61f0885a4bf6fd0af970'
+VERSION='0.1.3'
+SHA256='bae304dba0c55470bbf456c9f4699eef08759d783ed3977011b28a99fb640a6d'
 URL="https://github.com/weibin929/applebox-canvas/releases/download/v${VERSION}/AppleBoxCanvas-mac-universal.dmg"
 PROTO='=https'
 PORT=5211
@@ -163,6 +163,14 @@ res=$(sh "$FIND" 2>&1)
 printf '%s\n' "$res" | sed 's/^/FIND_/'
 case "$res" in
   *STATUS=installed*|*STATUS=running*)
+    # v0.1.3：畫布起來後送固定網址，直達「新畫布第一步」選專案（要先開過一次 App，系統才認得這個網址；
+    # 舊版畫布不認得這個網址，只會叫到前面，不影響安裝結果）
+    i=0
+    while [ $i -lt 20 ]; do
+      case "$(curl -s -m 2 "http://127.0.0.1:$PORT/api/status" 2>/dev/null)" in *'"features"'*) break ;; esac
+      i=$((i + 1)); sleep 1
+    done
+    open 'applebox-canvas://new-canvas' >/dev/null 2>&1 && echo "STEP=open NEW_CANVAS=sent" || echo "STEP=open NEW_CANVAS=skip"
     echo "RESULT=installed"
     echo "MESSAGE=裝好了（$VERSION），畫布正在打開" ;;
   *)

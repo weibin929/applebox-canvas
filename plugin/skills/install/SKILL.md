@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 先用白話把下面四步講給使用者聽，問他「要我現在開始嗎？」。**他明講好、可以、裝吧，才跑。** 他沒回或說不要，就不跑，改給教學頁 https://applebox.cc/lightcraft#/canvas-guide。
 
-1. **下載**：從 Apple Box 的 GitHub 發布頁下載畫布 v0.1.2 的安裝檔（Mac 是 .dmg、Windows 是 Setup.exe）。
+1. **下載**：從 Apple Box 的 GitHub 發布頁下載畫布 v0.1.3 的安裝檔（Mac 是 .dmg、Windows 是 Setup.exe）。
 2. **核對 sha256**：跟這個外掛裡寫死的 sha256 比對，對不上就刪掉檔案、停止，不會重試。
 3. **安裝**：Mac 複製到「應用程式」資料夾（不是管理員帳號就裝到自己的「應用程式」資料夾，不會要密碼）；Windows 執行安裝檔，只裝給目前這個帳號，不會跳系統管理員確認。
 4. **打開**：裝好後打開畫布。金鑰這一步還沒自動化，打開後要在畫布左下「設定 › Apple Box 連線」自己貼一次。

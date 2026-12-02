@@ -11,8 +11,8 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $Product = 'Apple Box 畫布'
-$Version = '0.1.2'
-$Sha256 = 'cb5c65843c1ced73fa14b2118639390af18127048352a89717edf9e00d278016'
+$Version = '0.1.3'
+$Sha256 = '6acc52743631f6655660baa52d56907b4d6d0661561a9309a6829e40001cb4d4'
 $Url = "https://github.com/weibin929/applebox-canvas/releases/download/v$Version/AppleBoxCanvas-Setup.exe"
 $Proto = '=https'
 $Port = 5211
@@ -112,6 +112,12 @@ try {
   $res = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $Find 2>&1 | Out-String
   foreach ($l in ($res -split "`r?`n")) { if ($l) { [Console]::Out.WriteLine("FIND_$l") } }
   if ($res -match 'STATUS=(installed|running)') {
+    # v0.1.3：畫布起來後送固定網址，直達「新畫布第一步」選專案（舊版畫布不認得這個網址，只會叫到前面，不影響安裝結果）
+    for ($i = 0; $i -lt 20; $i++) {
+      try { $j = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/api/status" -TimeoutSec 2 -UseBasicParsing; if ($null -ne $j.features) { break } } catch { }
+      Start-Sleep -Seconds 1
+    }
+    try { Start-Process -FilePath 'applebox-canvas://new-canvas'; Out-Field 'STEP' 'open NEW_CANVAS=sent' } catch { Out-Field 'STEP' 'open NEW_CANVAS=skip' }
     Out-Field 'RESULT' 'installed'
     Out-Field 'MESSAGE' "裝好了（$Version），畫布正在打開"
   } else {
