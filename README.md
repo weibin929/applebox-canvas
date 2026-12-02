@@ -195,4 +195,6 @@ dmg 視窗上就寫著怎麼放行（「第一次打不開？到『系統設定�
 
 ## 授權
 
+本 repo 內容採 MIT（見 `LICENSE`），FFmpeg 另依 GPL。
+
 畫布內附的 ffmpeg 以 GPL 授權，授權全文、版本與來源放在 `LICENSES/`，原始碼附在 Releases 頁。
