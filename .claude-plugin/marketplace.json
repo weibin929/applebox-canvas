@@ -1,0 +1,14 @@
+{
+  "name": "applebox",
+  "owner": { "name": "Apple Box" },
+  "metadata": {
+    "description": "Apple Box 的 Claude Code 外掛市集"
+  },
+  "plugins": [
+    {
+      "name": "applebox",
+      "source": "./plugin",
+      "description": "在 Claude Code 用 Apple Box 生圖、生影片、排分鏡，一行指令打開 Apple Box 畫布"
+    }
+  ]
+}

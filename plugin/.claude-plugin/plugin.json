@@ -1,0 +1,16 @@
+{
+  "name": "applebox",
+  "version": "0.1.0",
+  "description": "在 Claude Code 用 Apple Box 生圖、生影片、排分鏡，一行指令打開 Apple Box 畫布",
+  "author": { "name": "Apple Box" },
+  "homepage": "https://applebox.cc",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Apple Box 金鑰",
+      "description": "到 Apple Box 設定頁建立的金鑰（ab_live_ 開頭）。不會寫進設定檔或專案。",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

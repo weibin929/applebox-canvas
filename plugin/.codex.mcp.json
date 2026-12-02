@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "applebox": {
+      "type": "streamable-http",
+      "url": "https://applebox.cc/mcp"
+    }
+  }
+}
