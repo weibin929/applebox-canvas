@@ -12,10 +12,10 @@ disable-model-invocation: true
 
 先用白話把下面四步講給使用者聽，問他「要我現在開始嗎？」。**他明講好、可以、裝吧，才跑。** 他沒回或說不要，就不跑，改給教學頁 https://applebox.cc/lightcraft#/canvas-guide。
 
-1. **下載**：從 Apple Box 的 GitHub 發布頁下載畫布 v0.1.3 的安裝檔（Mac 是 .dmg、Windows 是 Setup.exe）。
+1. **下載**：從 Apple Box 的 GitHub 發布頁下載畫布 v0.1.4 的安裝檔（Mac 是 .dmg、Windows 是 Setup.exe）。
 2. **核對 sha256**：跟這個外掛裡寫死的 sha256 比對，對不上就刪掉檔案、停止，不會重試。
 3. **安裝**：Mac 複製到「應用程式」資料夾（不是管理員帳號就裝到自己的「應用程式」資料夾，不會要密碼）；Windows 執行安裝檔，只裝給目前這個帳號，不會跳系統管理員確認。
-4. **打開**：裝好後打開畫布。金鑰這一步還沒自動化，打開後要在畫布左下「設定 › Apple Box 連線」自己貼一次。
+4. **打開**：裝好後打開畫布。金鑰這一步還沒自動化，打開後要自己做：在畫布左下「設定 › Apple Box 連線」打開連線視窗 → 展開「進階：改用金鑰」→ 貼上金鑰 → 按「儲存並測試連線」。
 
 也要講兩件實話：
 - 跑的時候 Claude Code 只會跳**一次**權限確認（四步是同一支腳本），請他看過整串指令再按允許。
@@ -30,7 +30,7 @@ disable-model-invocation: true
    - Mac：`sh "${CLAUDE_SKILL_DIR}/scripts/install-canvas.sh"`
    - 在 Codex 裡沒有 `${CLAUDE_SKILL_DIR}` 這個代換：它就是這份 SKILL.md 所在的資料夾，自己換成完整路徑再跑。
 2. 看輸出最後的 `RESULT=` 和 `MESSAGE=`，用一兩句白話回：
-   - `installed`：裝好了，畫布正在打開。提醒他在畫布左下「設定 › Apple Box 連線」貼金鑰（`MESSAGE_KEY=` 那行）。
+   - `installed`：裝好了，畫布正在打開。提醒他在畫布左下「設定 › Apple Box 連線」打開連線視窗 → 展開「進階：改用金鑰」→ 貼上金鑰 → 按「儲存並測試連線」（`MESSAGE_KEY=` 那行）。
    - `canvas-running`：畫布現在開著，請他先關掉畫布，再叫你裝一次。
    - `sha-mismatch`：照念 `MESSAGE=`。**這是安全警示**：下載的檔案跟公布的不一樣，已經刪掉、停止了。不要重試、不要換別的網址或別的方法下載，請他到教學頁回報。
    - `download-failed`、`no-curl`、`install-failed`、`installed-not-found`、`error`：照念 `MESSAGE=`，給教學頁，讓他自己下載安裝。

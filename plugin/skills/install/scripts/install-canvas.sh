@@ -9,8 +9,8 @@
 set -u
 PRODUCT='Apple Box 畫布'
 BUNDLE_ID='cc.applebox.canvas'
-VERSION='0.1.3'
-SHA256='bae304dba0c55470bbf456c9f4699eef08759d783ed3977011b28a99fb640a6d'
+VERSION='0.1.4'
+SHA256='0804726476669df4598afc448131e32ed2bd9ae0315970886ae65ae32da82531'
 URL="https://github.com/weibin929/applebox-canvas/releases/download/v${VERSION}/AppleBoxCanvas-mac-universal.dmg"
 PROTO='=https'
 PORT=5211
@@ -154,7 +154,7 @@ fi
 
 # 3) 金鑰帶進畫布：還沒做（做法清單等資安挑），只留位子
 echo "STEP=key SKIP"
-echo "MESSAGE_KEY=打開畫布後，在左下「設定 › Apple Box 連線」貼一次金鑰"
+echo "MESSAGE_KEY=打開畫布後，在左下「設定 › Apple Box 連線」打開連線視窗 → 展開「進階：改用金鑰」→ 貼上金鑰 → 按「儲存並測試連線」"
 # （Codex 連線：使用者還在想要不要包，先不做；之後接在這裡）
 
 # 4) 打開畫布：叫既有 find-canvas（有裝就啟動）

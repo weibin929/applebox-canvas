@@ -11,8 +11,8 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $Product = 'Apple Box 畫布'
-$Version = '0.1.3'
-$Sha256 = '6acc52743631f6655660baa52d56907b4d6d0661561a9309a6829e40001cb4d4'
+$Version = '0.1.4'
+$Sha256 = '14aab051778c517c835fd643839d5d03ef7c1b6d6a06801c955ba1bc6596df07'
 $Url = "https://github.com/weibin929/applebox-canvas/releases/download/v$Version/AppleBoxCanvas-Setup.exe"
 $Proto = '=https'
 $Port = 5211
@@ -103,7 +103,7 @@ try {
 
   # 3) 金鑰帶進畫布：還沒做（做法清單等資安挑），只留位子
   Out-Field 'STEP' 'key SKIP'
-  Out-Field 'MESSAGE_KEY' '打開畫布後，在左下「設定 › Apple Box 連線」貼一次金鑰'
+  Out-Field 'MESSAGE_KEY' '打開畫布後，在左下「設定 › Apple Box 連線」打開連線視窗 → 展開「進階：改用金鑰」→ 貼上金鑰 → 按「儲存並測試連線」'
   # （Codex 連線：使用者還在想要不要包，先不做；之後接在這裡）
 
   # 4) 打開畫布：叫既有 find-canvas（裝好已開就叫到前面，沒開就啟動）
