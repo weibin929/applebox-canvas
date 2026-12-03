@@ -9,8 +9,8 @@
 set -u
 PRODUCT='Apple Box 畫布'
 BUNDLE_ID='cc.applebox.canvas'
-VERSION='0.1.4'
-SHA256='0804726476669df4598afc448131e32ed2bd9ae0315970886ae65ae32da82531'
+VERSION='0.1.5'
+SHA256='9b8c65991514b1432559fa81bf28c846c1a890524b08708749d602c57ed11287'
 URL="https://github.com/weibin929/applebox-canvas/releases/download/v${VERSION}/AppleBoxCanvas-mac-universal.dmg"
 PROTO='=https'
 PORT=5211

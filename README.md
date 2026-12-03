@@ -70,8 +70,8 @@ macOS 版本低於 13 就停下來，跟客人說這台跑不了，不要繞路�
 
 算出來的值要跟下面**完全一樣**：
 
-- Mac：`0804726476669df4598afc448131e32ed2bd9ae0315970886ae65ae32da82531`
-- Windows：`14aab051778c517c835fd643839d5d03ef7c1b6d6a06801c955ba1bc6596df07`
+- Mac：`9b8c65991514b1432559fa81bf28c846c1a890524b08708749d602c57ed11287`
+- Windows：`614c914d7fcf84e1fde839d901b3cdfc894b106fd4c3043054d692ddaf56c34f`
 
 同一組值也公布在 [Releases 頁](https://github.com/weibin929/applebox-canvas/releases) 那一版的 `SHA256SUMS`，也就是主控台「所有版本與更新紀錄」。
 

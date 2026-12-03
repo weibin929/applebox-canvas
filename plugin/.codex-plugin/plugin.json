@@ -1,6 +1,6 @@
 {
   "name": "applebox",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "在 Codex 用 Apple Box 生圖、生影片、排分鏡，說「打開畫布」就打開 Apple Box 畫布",
   "author": { "name": "Apple Box" },
   "homepage": "https://applebox.cc",

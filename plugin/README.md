@@ -91,9 +91,9 @@ Codex 沒有斜線指令，要開畫布就直接說「打開畫布」。更新�
 - **系統不會再跳安全警告**：這樣下載的檔案不會帶「從網路下載」的標記，所以 Mac 的 Gatekeeper、Windows 的 SmartScreen 都不會再跳警告（你自己用瀏覽器下載才會跳）。檔案有沒有被換過，靠的是寫在外掛裡的 sha256 核對——這是唯一的檢查。不放心就到教學頁自己下載安裝。
 - **不會改系統設定**：不用 sudo、不改 Gatekeeper／SmartScreen 的設定、不清任何檔案的下載標記。
 - **畫布開著的話**：會請你先關掉畫布再裝。
-- **sha256 公布值**（v0.1.4）：
-  - Windows `AppleBoxCanvas-Setup.exe`：`14aab051778c517c835fd643839d5d03ef7c1b6d6a06801c955ba1bc6596df07`
-  - Mac `AppleBoxCanvas-mac-universal.dmg`：`0804726476669df4598afc448131e32ed2bd9ae0315970886ae65ae32da82531`
+- **sha256 公布值**（v0.1.5）：
+  - Windows `AppleBoxCanvas-Setup.exe`：`614c914d7fcf84e1fde839d901b3cdfc894b106fd4c3043054d692ddaf56c34f`
+  - Mac `AppleBoxCanvas-mac-universal.dmg`：`9b8c65991514b1432559fa81bf28c846c1a890524b08708749d602c57ed11287`
   - 跟 GitHub 發布頁的 `SHA256SUMS.txt` 是同一組，你也可以自己對。
 - 不想讓它裝，照舊到教學頁自己下載安裝：https://applebox.cc/lightcraft#/canvas-guide
 

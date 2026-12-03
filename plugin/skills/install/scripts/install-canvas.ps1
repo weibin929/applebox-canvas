@@ -11,8 +11,8 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $Product = 'Apple Box 畫布'
-$Version = '0.1.4'
-$Sha256 = '14aab051778c517c835fd643839d5d03ef7c1b6d6a06801c955ba1bc6596df07'
+$Version = '0.1.5'
+$Sha256 = '614c914d7fcf84e1fde839d901b3cdfc894b106fd4c3043054d692ddaf56c34f'
 $Url = "https://github.com/weibin929/applebox-canvas/releases/download/v$Version/AppleBoxCanvas-Setup.exe"
 $Proto = '=https'
 $Port = 5211
